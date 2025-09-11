@@ -27,10 +27,32 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: AnimatedSwitcher(duration: const Duration(milliseconds: 450), child: pages[idx], transitionBuilder: (child, anim) {
-        return SlideTransition(position: Tween(begin: const Offset(0.15, 0), end: Offset.zero).animate(anim), child: FadeTransition(opacity: anim, child: child));
-      }),
-      bottomNavigationBar: LifeHubBottomNav(currentIndex: idx, onTap: (i) => setState(() => idx = i)),
+      body: SafeArea(
+        bottom: false,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 450), 
+          child: Padding(
+            padding: const EdgeInsets.only(top: 8.0), // Add some top padding
+            child: pages[idx],
+          ),
+          transitionBuilder: (child, anim) {
+            return SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0.15, 0), 
+                end: Offset.zero
+              ).animate(anim), 
+              child: FadeTransition(
+                opacity: anim, 
+                child: child
+              )
+            );
+          },
+        ),
+      ),
+      bottomNavigationBar: LifeHubBottomNav(
+        currentIndex: idx, 
+        onTap: (i) => setState(() => idx = i)
+      ),
     );
   }
 }

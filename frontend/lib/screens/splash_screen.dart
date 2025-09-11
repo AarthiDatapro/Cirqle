@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../widgets/animated_logo.dart';
 import '../widgets/geometric_background.dart';
 import '../routes.dart';
+import '../providers/auth_provider.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -15,10 +17,25 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(milliseconds: 1600), () {
-      if (!mounted) return; // prevent calling Navigator after dispose
+    _initializeApp();
+  }
+
+  Future<void> _initializeApp() async {
+    // Initialize authentication
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    await authProvider.initializeAuth();
+
+    // Wait for splash animation
+    await Future.delayed(const Duration(milliseconds: 1600));
+
+    if (!mounted) return;
+
+    // Navigate based on authentication status
+    if (authProvider.isAuthenticated) {
+      Navigator.of(context).pushReplacementNamed(Routes.home);
+    } else {
       Navigator.of(context).pushReplacementNamed(Routes.login);
-    });
+    }
   }
 
   @override

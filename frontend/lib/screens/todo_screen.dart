@@ -95,7 +95,7 @@ class _TodoScreenState extends State<TodoScreen> {
   // Use a more flexible base URL that works for both web and mobile
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://567dd821d47a.ngrok-free.app',
+    defaultValue: 'https://cirqle.onrender.com',
   );
 
   Priority _selectedPriority = Priority.medium;
@@ -458,7 +458,7 @@ class _TodoScreenState extends State<TodoScreen> {
                 const SizedBox(height: 20),
                 // Add Task Section
                 Container(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(15),
                   decoration: BoxDecoration(
                     color: Colors.grey[50],
                     borderRadius: BorderRadius.circular(20),
@@ -502,13 +502,13 @@ class _TodoScreenState extends State<TodoScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 15),
+                      const SizedBox(height: 10),
                       Row(
                         children: [
                           // Priority Dropdown
                           Expanded(
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(12),
@@ -590,7 +590,7 @@ class _TodoScreenState extends State<TodoScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           // Tasks List
                 Expanded(
             child: _loading
@@ -654,13 +654,14 @@ class _TodoScreenState extends State<TodoScreen> {
                               child: ListTile(
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 20,
-                                vertical: 12,
+                                vertical: 3,
                               ),
                               leading: Container(
-                                width: 28,
-                                height: 28,
+                                width: 20,
+                                height: 20,
                                 decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
+                                  shape: BoxShape.rectangle,
+                                  borderRadius: BorderRadius.circular(5),
                                   border: Border.all(
                                     color: task.completed
                                         ? Colors.grey[400]!

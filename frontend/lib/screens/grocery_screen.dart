@@ -23,7 +23,7 @@ class _GroceryScreenState extends State<GroceryScreen> {
   // Use a more flexible base URL that works for both web and mobile
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://567dd821d47a.ngrok-free.app',
+    defaultValue: 'https://cirqle.onrender.com',
   );
 
   @override
@@ -305,8 +305,8 @@ class _GroceryScreenState extends State<GroceryScreen> {
                             ),
                             child: ListTile(
                               contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 20,
-                                vertical: 8,
+                                horizontal: 25,
+                                vertical: 3,
                               ),
                               leading: Container(
                                 width: 24,

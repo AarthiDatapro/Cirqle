@@ -35,7 +35,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
     }
 
     final res = await http.get(
-      Uri.parse('https://567dd821d47a.ngrok-free.app/api/reminders'),
+      Uri.parse('https://cirqle.onrender.com/api/reminders'),
       headers: {
         "Authorization": "Bearer $token",
         "ngrok-skip-browser-warning": "true",

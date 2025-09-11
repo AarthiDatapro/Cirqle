@@ -1,15 +1,15 @@
 class ApiConfig {
   // Development URLs
-  static const String devBaseUrl = 'https://567dd821d47a.ngrok-free.app/api';
-  static const String devServerUrl = 'https://567dd821d47a.ngrok-free.app';
+  static const String devBaseUrl = 'https://cirqle.onrender.com/api';
+  static const String devServerUrl = 'https://cirqle.onrender.com';
   
   // Production URLs (update these with your actual server URLs)
   static const String prodBaseUrl = 'https://your-production-server.com/api';
   static const String prodServerUrl = 'https://your-production-server.com';
   
   // Mobile development URLs (update with your computer's IP address)
-  static const String mobileDevBaseUrl = 'https://567dd821d47a.ngrok-free.app/api';
-  static const String mobileDevServerUrl = 'https://567dd821d47a.ngrok-free.app';
+  static const String mobileDevBaseUrl = 'https://cirqle.onrender.com/api';
+  static const String mobileDevServerUrl = 'https://cirqle.onrender.com';
   
   // Get the appropriate base URL based on environment
   static String get baseUrl {

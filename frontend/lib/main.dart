@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'routes.dart';
 import 'providers/app_state.dart';
+import 'providers/auth_provider.dart';
 
 void main() {
   runApp(const LifeHubApp());
@@ -12,8 +14,16 @@ class LifeHubApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AppState()..initializeDemoData(),
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+    ));
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AppState()..initializeDemoData()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'LifeHub',
@@ -35,6 +45,7 @@ class LifeHubApp extends StatelessWidget {
             backgroundColor: Colors.transparent,
             elevation: 0,
             centerTitle: true,
+            toolbarHeight: 38,
             titleTextStyle: TextStyle(
               color: Color(0xFF2E7D32),
               fontSize: 20,

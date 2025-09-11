@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../widgets/geometric_background.dart';
-import '../services/auth_service.dart';
+import '../providers/auth_provider.dart';
 import '../routes.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -14,8 +15,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _pass = TextEditingController();
-  final _auth = AuthService();
-  bool _loading = false;
 
   void _doRegister() async {
     if (_name.text.isEmpty || _email.text.isEmpty || _pass.text.isEmpty) {
@@ -25,15 +24,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    setState(() => _loading = true);
-    final res = await _auth.register(_email.text, _pass.text, _name.text);
-    setState(() => _loading = false);
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    final res = await authProvider.register(_email.text, _pass.text, _name.text);
 
     if (res['ok'] == true) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Registered successfully. Please login.')),
+        const SnackBar(content: Text('Registered successfully! Welcome to LifeHub.')),
       );
-      Navigator.of(context).pushReplacementNamed(Routes.login);
+      Navigator.of(context).pushReplacementNamed(Routes.home);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(res['message'] ?? 'Registration failed')),
@@ -78,14 +76,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(
-                        onPressed: _loading ? null : _doRegister,
-                        child: _loading
-                            ? const SizedBox(
-                                height: 18,
-                                width: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Text('Create account'),
+                        onPressed: () {
+                          final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                          if (!authProvider.isLoading) _doRegister();
+                        },
+                        child: Consumer<AuthProvider>(
+                          builder: (context, authProvider, child) {
+                            return authProvider.isLoading
+                                ? const SizedBox(
+                                    height: 18,
+                                    width: 18,
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  )
+                                : const Text('Create account');
+                          },
+                        ),
                       ),
                     ),
                     const SizedBox(height: 12),

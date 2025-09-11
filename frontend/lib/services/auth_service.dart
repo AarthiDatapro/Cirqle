@@ -5,7 +5,7 @@ class AuthService {
   // Use a more flexible base URL that works for both web and mobile
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://567dd821d47a.ngrok-free.app/api',
+    defaultValue: 'https://cirqle.onrender.com/api',
   );
 
   Future<Map<String, dynamic>> login(String email, String password) async {

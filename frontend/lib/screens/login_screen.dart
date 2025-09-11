@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
 import '../widgets/geometric_background.dart';
 import '../widgets/animated_logo.dart';
-import '../services/auth_service.dart';
+import '../providers/auth_provider.dart';
 import '../routes.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -15,8 +15,6 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin {
   final _email = TextEditingController();
   final _pass = TextEditingController();
-  final _auth = AuthService();
-  bool _loading = false;
   bool _obscurePassword = true;
   
   late AnimationController _fadeController;
@@ -68,13 +66,10 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
       return;
     }
 
-    setState(() => _loading = true);
-    final res = await _auth.login(_email.text.trim(), _pass.text.trim());
-    setState(() => _loading = false);
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    final res = await authProvider.login(_email.text.trim(), _pass.text.trim());
 
     if (res['ok'] == true) {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('jwt_token', res['token']);
       Navigator.of(context).pushReplacementNamed(Routes.home);
     } else {
       final error = res['error'];
@@ -262,7 +257,10 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                               width: double.infinity,
                               height: 56,
                               child: ElevatedButton(
-                                onPressed: _loading ? null : _doLogin,
+                                onPressed: () {
+                                  final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                                  if (!authProvider.isLoading) _doLogin();
+                                },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Theme.of(context).colorScheme.primary,
                                   foregroundColor: Colors.white,
@@ -272,22 +270,26 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                                   ),
                                   shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.3),
                                 ),
-                                child: _loading
-                                    ? const SizedBox(
-                                        height: 20,
-                                        width: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                                        ),
-                                      )
-                                    : const Text(
-                                        'Sign In',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
+                                child: Consumer<AuthProvider>(
+                                  builder: (context, authProvider, child) {
+                                    return authProvider.isLoading
+                                        ? const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                            ),
+                                          )
+                                        : const Text(
+                                            'Sign In',
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          );
+                                  },
+                                ),
                               ),
                             ),
                             const SizedBox(height: 25),
